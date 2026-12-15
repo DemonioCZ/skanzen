@@ -33,7 +33,7 @@ FOOT='''</main>
 <footer class="paticka">
  <div class="wrap">
   <div>
-   <img src="img/logo-white.png" alt="Skanzen Strážnice" style="height:46px;width:auto">
+   <img src="img/logo-white.png" alt="Skanzen Strážnice" style="height:64px;width:auto">
    <p style="margin:14px 0 0">Muzeum vesnice jihovýchodní Moravy<br>Zámek 672, 696 62 Strážnice<br>tel. 608 837 644<br><a href="mailto:skanzen@nulk.cz" style="display:inline">skanzen@nulk.cz</a></p>
    <div class="zrizovatel"><img src="img/nulk.png" alt="Národní ústav lidové kultury – zřizovatel"></div>
   </div>
@@ -61,5 +61,5 @@ document.querySelectorAll('[data-odpocet]').forEach(el=>{const d=Math.max(0,Math
 </html>
 '''
 def page(fn,title,desc,body):
-    open(os.path.join('nahled',fn),'w').write(HEAD.format(title=title,desc=desc)+body+FOOT)
+    open(os.path.join('/home/user/proto',fn),'w').write(HEAD.format(title=title,desc=desc)+body+FOOT)
 import sys; exec(open(sys.argv[1]).read())
