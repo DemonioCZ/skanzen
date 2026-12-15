@@ -1,0 +1,542 @@
+[
+  {
+    "kod": "B2",
+    "okrsek": "B",
+    "nazev": "roubená stodola z Vyškovce",
+    "url": "/areal/objekt-b2/",
+    "soubor": "cs/areal/objekt-b2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z moravských Kopanic"
+  },
+  {
+    "kod": "B3",
+    "okrsek": "B",
+    "nazev": "roubená stodola Martina Michalce z Vyškovce",
+    "url": "/areal/objekt-b3/",
+    "soubor": "cs/areal/objekt-b3.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z moravských Kopanic"
+  },
+  {
+    "kod": "B5, 6, 7",
+    "okrsek": "B",
+    "nazev": "kopaničářská usedlost Františka Mikulince z Vyškovce",
+    "url": "/areal/objekty-b5-6-7/",
+    "soubor": "cs/areal/objekty-b5-6-7.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z moravských Kopanic"
+  },
+  {
+    "kod": "B9",
+    "okrsek": "B",
+    "nazev": "kopaničářský dům Františka Hodulíka z Vyškovce",
+    "url": "/areal/objekt-b9/",
+    "soubor": "cs/areal/objekt-b9.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z moravských Kopanic"
+  },
+  {
+    "kod": "B11",
+    "okrsek": "B",
+    "nazev": "roubená stodola Františka Machaly z Vyškovce",
+    "url": "/areal/objekt-b11/",
+    "soubor": "cs/areal/objekt-b11.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z moravských Kopanic"
+  },
+  {
+    "kod": "C1",
+    "okrsek": "C",
+    "nazev": "stodola z usedlosti Vojtěcha Juráka z Doubrav",
+    "url": "/areal/objekt-c1/",
+    "soubor": "cs/areal/objekt-c1.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C2",
+    "okrsek": "C",
+    "nazev": "stodola z usedlosti Josefa Lysoňka z Doubrav",
+    "url": "/areal/objekt-c2/",
+    "soubor": "cs/areal/objekt-c2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C3",
+    "okrsek": "C",
+    "nazev": "seník z usedlosti Josefa Lysoňka z Doubrav",
+    "url": "/areal/objekt-c3/",
+    "soubor": "cs/areal/objekt-c3.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C4",
+    "okrsek": "C",
+    "nazev": "sušírna Antonína Minaříka z Doubrav",
+    "url": "/areal/objekt-c4/",
+    "soubor": "cs/areal/objekt-c4.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C5",
+    "okrsek": "C",
+    "nazev": "sušírna Josefa Chmely z Velkého Ořechova",
+    "url": "/areal/objekt-c5/",
+    "soubor": "cs/areal/objekt-c5.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C6",
+    "okrsek": "C",
+    "nazev": "selská usedlost Antonína Mališky z Provodova",
+    "url": "/areal/objekt-c6/",
+    "soubor": "cs/areal/objekt-c6.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C7",
+    "okrsek": "C",
+    "nazev": "selská usedlost Anny Mrázkové z Doubrav",
+    "url": "/areal/objekt-c7/",
+    "soubor": "cs/areal/objekt-c7.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C13",
+    "okrsek": "C",
+    "nazev": "patrová roubená komora z usedlosti č. 14 z Pozlovic",
+    "url": "/areal/objekt-c13/",
+    "soubor": "cs/areal/objekt-c13.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C14",
+    "okrsek": "C",
+    "nazev": "selská usedlost Aloise Bětíka z Podhradí",
+    "url": "/areal/objekt-c14/",
+    "soubor": "cs/areal/objekt-c14.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C15",
+    "okrsek": "C",
+    "nazev": "sušírna Aloise Maráška z Hřivínova Újezda",
+    "url": "/areal/objekt-c15/",
+    "soubor": "cs/areal/objekt-c15.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "C16",
+    "okrsek": "C",
+    "nazev": "komora z Biskupic",
+    "url": "/areal/objekt-c16/",
+    "soubor": "cs/areal/objekt-c16.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z luhačovického Zálesí"
+  },
+  {
+    "kod": "CH1",
+    "okrsek": "CH",
+    "nazev": "stodola z Hrušek",
+    "url": "/areal/objekt-ch1/",
+    "soubor": "cs/areal/objekt-ch1.md",
+    "obrazek": null,
+    "okrsek_nazev": null
+  },
+  {
+    "kod": "D2",
+    "okrsek": "D",
+    "nazev": "valcha",
+    "url": "/areal/objekt-d2/",
+    "soubor": "cs/areal/objekt-d2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vodních technických staveb"
+  },
+  {
+    "kod": "D3",
+    "okrsek": "D",
+    "nazev": "Podhájský mlýn",
+    "url": "/areal/objekt-d3/",
+    "soubor": "cs/areal/objekt-d3.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vodních technických staveb"
+  },
+  {
+    "kod": "D4",
+    "okrsek": "D",
+    "nazev": "obytné stavení usedlosti z Nové Lhoty, místní část Čerešníkovy mlýny",
+    "url": "/areal/objekt-d4/",
+    "soubor": "cs/areal/objekt-d4.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vodních technických staveb"
+  },
+  {
+    "kod": "D5",
+    "okrsek": "D",
+    "nazev": "vodní pila usedlosti z Nové Lhoty, místní část Čerešníkovy mlýny",
+    "url": "/areal/objekt-d5/",
+    "soubor": "cs/areal/objekt-d5.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vodních technických staveb"
+  },
+  {
+    "kod": "E1",
+    "okrsek": "E",
+    "nazev": "lisovna Marie Sluné kové z Veletin",
+    "url": "/areal/objekt-e1/",
+    "soubor": "cs/areal/objekt-e1.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E2",
+    "okrsek": "E",
+    "nazev": "lisovna Františka Štěrby z Veletin",
+    "url": "/areal/objekt-e2/",
+    "soubor": "cs/areal/objekt-e2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E3",
+    "okrsek": "E",
+    "nazev": "lisovna Mariána Maliny z Veletin",
+    "url": "/areal/objekt-e3/",
+    "soubor": "cs/areal/objekt-e3.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E4",
+    "okrsek": "E",
+    "nazev": "lisovna Františka Šobáně z Veletin",
+    "url": "/areal/objekt-e4/",
+    "soubor": "cs/areal/objekt-e4.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E5",
+    "okrsek": "E",
+    "nazev": "lisovna Renáty Gomelské z Veletin",
+    "url": "/areal/objekt-e5/",
+    "soubor": "cs/areal/objekt-e5.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E7",
+    "okrsek": "E",
+    "nazev": "lisovna, sýpka a sklep Václava Bízy z Vrbice",
+    "url": "/areal/objekt-e7/",
+    "soubor": "cs/areal/objekt-e7.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E8",
+    "okrsek": "E",
+    "nazev": "lisovna, sýpka a sklep Karla Michny z Vrbice",
+    "url": "/areal/objekt-e8/",
+    "soubor": "cs/areal/objekt-e8.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E9",
+    "okrsek": "E",
+    "nazev": "sklep Pavla Stanického z Vrbice",
+    "url": "/areal/objekt-e9/",
+    "soubor": "cs/areal/objekt-e9.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E9a",
+    "okrsek": "E",
+    "nazev": "čelní stěna sklepa z Vrbice",
+    "url": "/areal/objekt-e9a/",
+    "soubor": "cs/areal/objekt-e9a.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E9b",
+    "okrsek": "E",
+    "nazev": "čelní stěna sklepa z Vrbice",
+    "url": "/areal/objekt-e9b/",
+    "soubor": "cs/areal/objekt-e9b.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E10",
+    "okrsek": "E",
+    "nazev": "lisovna, sýpka a sklep Stanislava Slámy z Vrbice",
+    "url": "/areal/objekt-e10/",
+    "soubor": "cs/areal/objekt-e10.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E11",
+    "okrsek": "E",
+    "nazev": "Boží muka z Veselí nad Moravou",
+    "url": "/areal/objekt-e11/",
+    "soubor": "cs/areal/objekt-e11.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E12",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep s obytným stavením Antonína Těthala z Blatnice",
+    "url": "/areal/objekt-e12/",
+    "soubor": "cs/areal/objekt-e12.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E13",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Pavla Bogára z Blatnice",
+    "url": "/areal/objekt-e13/",
+    "soubor": "cs/areal/objekt-e13.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E14",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Tomáše Petratura z Blatnice",
+    "url": "/areal/objekt-e14/",
+    "soubor": "cs/areal/objekt-e14.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E15",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Jana Matuštíka z Blatnice",
+    "url": "/areal/objekt-e15/",
+    "soubor": "cs/areal/objekt-e15.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E16",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Marie Lukášové z Blatnice",
+    "url": "/areal/objekt-e16/",
+    "soubor": "cs/areal/objekt-e16.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E17",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Josefa Míška z Blatnice",
+    "url": "/areal/objekt-e17/",
+    "soubor": "cs/areal/objekt-e17.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E18",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Eduarda Polácha z Blatnice",
+    "url": "/areal/objekt-e18/",
+    "soubor": "cs/areal/objekt-e18.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E20",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Josefa Stance z Prušánek",
+    "url": "/areal/objekt-e20/",
+    "soubor": "cs/areal/objekt-e20.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E21",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Marie Michalicové z Prušánek",
+    "url": "/areal/objekt-e21/",
+    "soubor": "cs/areal/objekt-e21.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E22",
+    "okrsek": "E",
+    "nazev": "lisovna se sklepem z Prušánek",
+    "url": "/areal/objekt-e22/",
+    "soubor": "cs/areal/objekt-e22.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E23",
+    "okrsek": "E",
+    "nazev": "lisovna a sklep Marty Kúrkové z Prušánek",
+    "url": "/areal/objekt-e23/",
+    "soubor": "cs/areal/objekt-e23.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E24",
+    "okrsek": "E",
+    "nazev": "sklep Jiřiny Hromkové z Prušánek",
+    "url": "/areal/objekt-e24/",
+    "soubor": "cs/areal/objekt-e24.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "E25",
+    "okrsek": "E",
+    "nazev": "čelní stěna sklepa z Prušánek",
+    "url": "/areal/objekt-e25/",
+    "soubor": "cs/areal/objekt-e25.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál vinohradnických staveb"
+  },
+  {
+    "kod": "F2-13",
+    "okrsek": "F",
+    "nazev": "F13 - skupina seníků z Javorníka, místní část Lásky",
+    "url": "/areal/objekt-f2/",
+    "soubor": "cs/areal/objekt-f2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál lučního hospodářství"
+  },
+  {
+    "kod": "F14",
+    "okrsek": "F",
+    "nazev": "seník ze Strážnice",
+    "url": "/areal/objekt-f14/",
+    "soubor": "cs/areal/objekt-f14.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál lučního hospodářství"
+  },
+  {
+    "kod": "G1-G2",
+    "okrsek": "G",
+    "nazev": "dům z Milokoště",
+    "url": "/areal/objekt-g1-g2/",
+    "soubor": "cs/areal/objekt-g1-g2.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Dolňácka"
+  },
+  {
+    "kod": "G3",
+    "okrsek": "G",
+    "nazev": "dům ze Zarazic č.p. 46",
+    "url": "/areal/objekt-g3/",
+    "soubor": "cs/areal/objekt-g3.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Dolňácka"
+  },
+  {
+    "kod": "G11-G14",
+    "okrsek": "G",
+    "nazev": "řadová zástavba ze Vnorov",
+    "url": "/areal/objekt-g11-g14/",
+    "soubor": "cs/areal/objekt-g11-g14.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Dolňácka"
+  },
+  {
+    "kod": "G15",
+    "okrsek": "G",
+    "nazev": "usedlost ze Sudoměřic č.p. 14",
+    "url": "/areal/objekt-g15/",
+    "soubor": "cs/areal/objekt-g15.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Dolňácka"
+  },
+  {
+    "kod": "G16",
+    "okrsek": "G",
+    "nazev": "usedlost ze Sudoměřic č.p. 48",
+    "url": "/areal/objekt-g16/",
+    "soubor": "cs/areal/objekt-g16.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Dolňácka"
+  },
+  {
+    "kod": "H1",
+    "okrsek": "H",
+    "nazev": "kovárna Jana Veverky z Lipova",
+    "url": "/areal/objekt-h1/",
+    "soubor": "cs/areal/objekt-h1.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H4",
+    "okrsek": "H",
+    "nazev": "řadová zástavba rolnických domů z Hrubé Vrbky",
+    "url": "/areal/objekt-h4/",
+    "soubor": "cs/areal/objekt-h4.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H5",
+    "okrsek": "H",
+    "nazev": "komora usedlosti z Hrubé Vrbky",
+    "url": "/areal/objekt-h5/",
+    "soubor": "cs/areal/objekt-h5.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H11",
+    "okrsek": "H",
+    "nazev": "usedlost z Nové Lhoty č. p. 43",
+    "url": "/areal/objekt-h11/",
+    "soubor": "cs/areal/objekt-h11.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H12 A, B",
+    "okrsek": "H",
+    "nazev": "chalupnická usedlost Jana Malára z Nové Lhoty",
+    "url": "/areal/objekty-h12-b/",
+    "soubor": "cs/areal/objekty-h12-b.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H13",
+    "okrsek": "H",
+    "nazev": "podsednická usedlost Marie Horákové z Nové Lhoty",
+    "url": "/areal/objekt-h13/",
+    "soubor": "cs/areal/objekt-h13.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  },
+  {
+    "kod": "H14",
+    "okrsek": "H",
+    "nazev": "domkařské stavení Marie Mikové z Nové Lhoty",
+    "url": "/areal/objekt-h14/",
+    "soubor": "cs/areal/objekt-h14.md",
+    "obrazek": null,
+    "okrsek_nazev": "Areál staveb z Horňácka"
+  }
+]

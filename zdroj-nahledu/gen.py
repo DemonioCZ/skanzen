@@ -27,7 +27,7 @@ HEAD='''<!doctype html>
   <nav aria-label="Hlavní menu">
    <ul class="menu" id="menu">
     <li><a href="skanzen.html">O skanzenu</a></li>
-    <li><a href="index.html#areal">Areál</a></li>
+    <li><a href="areal.html">Areál</a></li>
     <li><a href="akce.html">Akce</a></li>
     <li><a href="zazitky.html">Zážitky</a></li>
     <li><a class="skoly-odkaz" href="skoly.html">Pro školy</a></li>
@@ -55,7 +55,7 @@ FOOT='''</main>
   </div>
   <div><h4>Návštěva</h4><a href="navsteva.html#oteviraci-doba">Otevírací doba</a><a href="navsteva.html#cenik">Ceník</a><a href="navsteva.html#bezbarierovost">Bezbariérovost</a><a href="navsteva.html#restaurace">Restaurace</a><a href="navsteva.html#kontakt">Kontakt</a></div>
   <div><h4>Program</h4><a href="akce.html">Akce</a><a href="zazitky.html">Zážitky</a><a href="skoly.html">Pro školy</a><a href="#">Novinky</a><a href="#">Fotogalerie</a></div>
-  <div><h4>Skanzen</h4><a href="skanzen.html#o-skanzenu">O skanzenu</a><a href="skanzen.html#historie">Historie</a><a href="skanzen.html#vystavy">Výstavy a expozice</a><a href="index.html#areal">Areál</a></div>
+  <div><h4>Skanzen</h4><a href="skanzen.html#o-skanzenu">O skanzenu</a><a href="skanzen.html#historie">Historie</a><a href="skanzen.html#vystavy">Výstavy a expozice</a><a href="areal.html">Areál</a></div>
   <div class="spodek"><span>© Národní ústav lidové kultury</span><span>CZ · EN · DE · PL</span></div>
  </div>
 </footer>
@@ -87,6 +87,9 @@ document.addEventListener('click',e=>{const j=document.querySelector('.jazyk but
 </body>
 </html>
 '''
-def page(fn,title,desc,body):
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','nahled',fn),'w').write(HEAD.format(title=title,desc=desc)+body+FOOT)
+def page(fn,title,desc,body,base=''):
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','nahled',fn);os.makedirs(os.path.dirname(p),exist_ok=True)
+    h=HEAD.format(title=title,desc=desc)
+    if base:h=h.replace('<head>','<head>\n<base href="'+base+'">',1)
+    open(p,'w').write(h+body+FOOT)
 import sys; exec(open(sys.argv[1]).read())

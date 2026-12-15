@@ -101,20 +101,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(dalsi,3
  <div class="ram"><div class="foto"><img src="img/radujme-se-veselme-se.jpg" alt="Zasněžený betlém ve skanzenu" loading="lazy">
   <div class="txt"><span class="stitek" style="color:var(--slamova)">Každá roční doba jinak</span><h2 style="margin:10px 0 22px">Přijďte zažít vesnici na jaře, v létě, na podzim i o Vánocích</h2><a class="btn btn-bila" href="#akce">Program akcí</a></div></div></div>
 </section>
-<section class="sekce areal" id="areal" style="padding-top:0">
- <div class="wrap">
-  <div class="odhal"><span class="stitek">Areál</span><h2>Sedm oblastí, přes 60 staveb</h2>
-   <ul class="okrsky">
-    <li><a href="#"><b>B</b>Moravské Kopanice</a></li><li><a href="#"><b>C</b>Luhačovické Zálesí</a></li>
-    <li><a href="#"><b>D</b>Vodní technické stavby</a></li><li><a href="#"><b>E</b>Vinohradnické stavby</a></li>
-    <li><a href="#"><b>F</b>Luční hospodářství</a></li><li><a href="#"><b>G</b>Dolňácko</a></li>
-    <li><a href="#"><b>H</b>Horňácko</a></li><li><a href="objekt.html"><b>QR</b>Ukázka objektu</a></li>
-   </ul>
-   <div class="akce-tl"><a class="btn btn-modra" href="#">Interaktivní mapa</a><a class="btn btn-obrys" href="#">Virtuální prohlídka</a></div>
-  </div>
-  <div class="mapa odhal">[sem přijde ilustrovaná mapa areálu]</div>
- </div>
-</section>
+
 </div>
 '''
 page('index.html','Muzeum vesnice jihovýchodní Moravy','Skanzen Strážnice – přes 60 lidových staveb, akce pro rodiny i školy.',body)

@@ -310,3 +310,43 @@ details.cely{margin-top:16px}details.cely summary{cursor:pointer;font-weight:700
 .tag.modry{background:var(--modra);color:#fff}
 .radek-akce[hidden],.radky[hidden],.mesic[hidden]{display:none}
 @media(max-width:700px){.radek-akce{grid-template-columns:56px 1fr;gap:14px;padding:12px}.radek-akce .tag{grid-column:2;justify-self:start}.radek-akce .info small{display:none}.radek-akce .dat{height:56px}.hero-seznam{left:20px;right:20px;bottom:16px}}
+/* areál: mapa */
+.mapa-cela{position:relative}
+.mapa-cela img{width:100%;height:auto}
+.mapa-cela svg{position:absolute;inset:0;width:100%;height:100%}
+.ovl ellipse{fill:rgba(58,91,167,0);stroke:transparent;stroke-width:3;transition:fill .2s,stroke .2s;cursor:pointer}
+.ovl:hover ellipse,.ovl:focus ellipse{fill:rgba(58,91,167,.12);stroke:var(--modra);stroke-dasharray:8 6}
+.ovl.aktivni ellipse{fill:rgba(230,214,164,.35);stroke:var(--modra)}
+.mapa-tip{position:absolute;transform:translate(-50%,-110%);background:var(--modra);color:#fff;padding:8px 14px;border-radius:999px;font-size:15px;white-space:nowrap;pointer-events:none}
+.mapa-tip small{opacity:.8}
+.okr-karty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.okr-karta{display:flex;gap:10px;align-items:center;padding:12px;border-radius:var(--radius);background:var(--slamova-svetla);text-decoration:none;color:var(--cerna);border:2px solid transparent;font-weight:600;font-size:15px;line-height:1.25}
+.okr-karta b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--modra);color:#fff;display:grid;place-items:center;font-size:17px}
+.okr-karta small{display:block;font-weight:400;color:var(--seda);font-size:13px}
+.okr-karta:hover{border-color:var(--slamova)}.okr-karta.aktivni{border-color:var(--modra);background:#fff}
+@media(max-width:1100px){.okr-karty{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.mapa-cela{display:none}.okr-karty{grid-template-columns:1fr;margin-top:0}.okr-karta{padding:14px 16px;font-size:17px}}
+.oblast{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-top:48px;padding-top:40px;border-top:1px solid #eee;scroll-margin-top:calc(var(--hl) + 16px);align-items:start}
+.oblast[hidden]{display:none}
+.oblast-mapa{position:sticky;top:calc(var(--hl) + 16px)}
+.mapa-oblasti{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid #eee;max-height:calc(100vh - var(--hl) - 40px);margin:0 auto}
+.mapa-oblasti img{width:100%;height:100%;object-fit:contain}
+.mapa-oblasti.prazdna{aspect-ratio:4/3;display:grid;place-items:center;background:var(--slamova-svetla);color:var(--seda)}
+.bod-obj{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 0 rgba(58,91,167,0);transition:box-shadow .2s}
+.bod-obj:hover,.bod-obj.nad,.bod-obj:focus{box-shadow:0 0 0 5px var(--slamova),0 0 0 9px var(--modra);outline:none}
+.obj-seznam{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.obj-seznam a{display:flex;gap:12px;align-items:baseline;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--cerna)}
+.obj-seznam a b{flex:none;min-width:58px;color:var(--modra)}
+.obj-seznam a:hover,.obj-seznam a.nad{background:var(--slamova-svetla)}
+.obj-tip{position:fixed;z-index:70;width:320px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.18);pointer-events:none;font-size:15px;line-height:1.5}
+.obj-tip b{display:block;color:var(--modra);font-size:16px}.obj-tip p{margin:6px 0}.obj-tip small{color:var(--seda)}
+@media(max-width:900px){.oblast{grid-template-columns:1fr;gap:24px}.oblast-mapa{position:static;order:-1}.mapa-oblasti{max-height:none}}
+/* stránka objektu: jste tady */
+.jste-tady2{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;background:var(--slamova-svetla);border-radius:var(--radius);padding:16px;margin:28px 0}
+.mapka2{position:relative;background:#fff;border-radius:10px;overflow:hidden;max-height:300px}
+.mapka2 img{width:100%;height:100%;object-fit:contain}
+.tecka-zde{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:#e0412f;box-shadow:0 0 0 4px #fff;animation:puls 1.6s infinite}
+@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,65,47,.25)}}
+@media(prefers-reduced-motion:reduce){.tecka-zde{animation:none}}
+@media(max-width:600px){.jste-tady2{grid-template-columns:110px 1fr}}
+.text-objektu h2{font-size:24px;margin:26px 0 10px}
