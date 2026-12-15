@@ -61,5 +61,5 @@ document.querySelectorAll('[data-odpocet]').forEach(el=>{const d=Math.max(0,Math
 </html>
 '''
 def page(fn,title,desc,body):
-    open(os.path.join('/home/user/proto',fn),'w').write(HEAD.format(title=title,desc=desc)+body+FOOT)
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','nahled',fn),'w').write(HEAD.format(title=title,desc=desc)+body+FOOT)
 import sys; exec(open(sys.argv[1]).read())
