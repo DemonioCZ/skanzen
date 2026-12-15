@@ -9,12 +9,12 @@ def plny(k):
     fot=list(dict.fromkeys(fot))
     vid=re.findall(r'\{\{video: (\S+)\}\}',t)
     tx=re.split(r'\n## (Fotogalerie|Videopozv)',t)[0]
-    out=''
+    out=[]
     for b in [x.strip() for x in tx.split('\n\n') if x.strip()]:
         if b.startswith(('#','!','{{')):continue
         b=re.sub(r'\s*\n\s*','<br>' if '  \n' in b else ' ',b)
         m=re.fullmatch(r'\*\*(.+?)\*\*',b)
-        out+=f'<h3>{md(m.group(1))}</h3>' if m else '<p>'+md(b).replace('&lt;br&gt;','<br>')+'</p>'
+        out.append(f'<h3>{md(m.group(1))}</h3>' if m else '<p>'+md(b).replace('&lt;br&gt;','<br>')+'</p>')
     return out,fot,vid
 Z=[
 ('prohlidka-s-fanoskem','fanousek','Prohlídka s Fanoškem','pro rodiny s dětmi',
@@ -42,17 +42,36 @@ mat=''.join(f'<a href="#{k}">{ik(I[i])}<span>{t}<br><small>{p}</small></span></a
 kr=['Fanošek','Pro děti','Tematické akce','Architektura','Plodiny','Stavební postupy','Řemesla','Vinohradnictví','Zvířata','Detektivka']
 kot=''.join(f'<a href="#{z[0]}">{n}</a>' for z,n in zip(Z,kr))
 def oddil(k,i,t,p,txt,c):
-    cely,fot,vid=plny(k)
+    bloky,fot,vid=plny(k)
+    # krátký popisek = začátek původního textu (bez opakování v rozbalené části)
+    hl,dl=[],0
+    while bloky and (not hl or (dl<300 and len(hl)<2)) and not bloky[0].startswith('<h3'):
+        x=bloky.pop(0);hl.append(x);dl+=len(re.sub('<[^>]+>','',x))
+    if dl>650:  # dlouhý úvod: zkrátit na pár vět, zbytek do „Chci vědět víc“
+        prvni=hl[0][3:-4];vety=re.split(r'(?<=[.!?])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])',prvni);k1=[]
+        while vety and sum(len(v) for v in k1)<330:k1.append(vety.pop(0))
+        zb=(['<p>'+' '.join(vety)+'</p>'] if vety else [])+hl[1:]
+        hl=['<p>'+' '.join(k1)+'</p>'];bloky=zb+bloky
+    zbytek=''.join(bloky)
+    fot=fot[1:]  # první fotka je ta vedle textu
     gal=''
     if fot:
         gal='<div class="pas-obal"><div class="pas" tabindex="0" aria-label="Fotogalerie">'+''.join(f'<button type="button" class="pas-foto" data-src="img/z/g/{f}.jpg" aria-label="Zvětšit fotku {n+1}"><img src="img/z/g/{f}-m.jpg" alt="" loading="lazy"></button>' for n,f in enumerate(fot))+'</div>'
-        if len(fot)>3: gal+='<button type="button" class="pas-sipka vlevo" aria-label="Předchozí fotky">‹</button><button type="button" class="pas-sipka vpravo" aria-label="Další fotky">›</button>'
+        if len(fot)>4: gal+='<button type="button" class="pas-sipka vlevo" aria-label="Předchozí fotky">‹</button><button type="button" class="pas-sipka vpravo" aria-label="Další fotky">›</button>'
         gal+='</div>'
-    vids=''.join(f'<a class="btn btn-obrys" href="{v}">Videopozvánka</a>' for v in vid)
+    tl=''
+    if zbytek:
+        tl=f'<button type="button" class="btn btn-modra vice-btn" aria-expanded="false" aria-controls="vice-{k}">Chci vědět víc <span aria-hidden="true">↓</span></button>'
+    elif fot:
+        tl=f'<button type="button" class="btn btn-modra jen-galerie" data-fotky="{",".join("img/z/g/"+f+".jpg" for f in fot)}">Fotogalerie <small style="font-weight:400">({len(fot)})</small></button>'
+    tl+=''.join(f'<a class="btn btn-obrys" href="{v}">Videopozvánka</a>' for v in vid)
+    vice=''
+    if zbytek:
+        vice=f'<div class="vice" id="vice-{k}" hidden><div class="vice-text">{zbytek}</div>'+(('<h3 class="gal-nadpis">Fotogalerie <small>'+str(len(fot))+' fotek</small></h3>'+gal) if fot else '')+'</div>'
     return f'''<section class="oddil" id="{k}"><div class="wrap">
  <div class="foto {c}"><img src="img/z/{i}.jpg" alt="" loading="lazy"></div>
- <div class="odhal">{ik(I[i],'ikona')}<h2>{t}</h2>{txt}<div class="odkazy"><button type="button" class="btn btn-modra vice-btn" aria-expanded="false" aria-controls="vice-{k}">Chci vědět víc <span aria-hidden="true">↓</span></button>{vids}</div></div>
- <div class="vice" id="vice-{k}" hidden><div class="vice-text">{cely}</div>{('<h3 class="gal-nadpis">Fotogalerie <small>'+str(len(fot))+' fotek</small></h3>'+gal) if fot else ''}</div>
+ <div class="odhal">{ik(I[i],'ikona')}<h2>{t}</h2>{''.join(hl)}{('<div class="odkazy">'+tl+'</div>') if tl else ''}</div>
+ {vice}
 </div></section>'''
 odd=''.join(oddil(*z) for z in Z)
 body=f'''
@@ -68,6 +87,7 @@ document.querySelectorAll('.vice-btn').forEach(b=>b.addEventListener('click',()=
 document.querySelectorAll('.pas-obal').forEach(o=>{const p=o.querySelector('.pas');o.querySelectorAll('.pas-sipka').forEach(s=>s.addEventListener('click',()=>p.scrollBy({left:(s.classList.contains('vlevo')?-1:1)*p.clientWidth*.8,behavior:'smooth'})))});
 const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');let sada=[],ix=0;
 function lbUkaz(){lbi.src=sada[ix];lb.querySelector('.lb-pocet').textContent=(ix+1)+' / '+sada.length}
+document.querySelectorAll('.jen-galerie').forEach(b=>b.addEventListener('click',()=>{sada=b.dataset.fotky.split(',');ix=0;lbUkaz();lb.showModal()}));
 document.querySelectorAll('.pas-foto').forEach(f=>f.addEventListener('click',()=>{sada=[...f.parentElement.querySelectorAll('.pas-foto')].map(x=>x.dataset.src);ix=sada.indexOf(f.dataset.src);lbUkaz();lb.showModal()}));
 lb.querySelector('.lb-zavrit').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.querySelector('.lb-sipka.vlevo').onclick=()=>{ix=(ix-1+sada.length)%sada.length;lbUkaz()};lb.querySelector('.lb-sipka.vpravo').onclick=()=>{ix=(ix+1)%sada.length;lbUkaz()};
