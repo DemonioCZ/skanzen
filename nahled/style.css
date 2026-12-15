@@ -290,3 +290,23 @@ details.cely{margin-top:16px}details.cely summary{cursor:pointer;font-weight:700
 .menu{gap:22px}
 @media(max-width:1180px){.menu{gap:16px}.menu a{font-size:15px}}
 @media(max-width:1060px){.menu{display:none}.menu-btn{display:inline-flex;align-items:center;justify-content:center}.menu.otevrene .jen-mobil{display:block}}
+/* stránka Akce: detail + seznam */
+.hero-stitek{position:absolute;left:20px;top:20px;background:var(--modra);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;padding:8px 14px;border-radius:999px}
+.hero-seznam{position:absolute;right:20px;bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media(min-width:1240px){.hero-stitek{left:calc(50% - 580px)}.hero-seznam{right:calc(50% - 580px)}}
+.fakta.tri{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.fakta.tri{grid-template-columns:1fr}}
+.pozn-akce{background:var(--slamova-svetla);border-radius:12px;padding:14px 18px;margin:0}
+.seznam-akci{background:var(--slamova-svetla);padding:72px 0 88px;scroll-margin-top:var(--hl)}
+.mesic{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--seda);margin:28px 0 10px}
+.radky{display:flex;flex-direction:column;gap:8px}
+.radek-akce{display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:center;background:#fff;border-radius:var(--radius);padding:14px 20px;text-decoration:none;color:var(--cerna);border:2px solid transparent;transition:border-color .2s,transform .2s}
+.radek-akce:hover{border-color:var(--slamova);transform:translateX(4px)}
+.radek-akce.aktivni{border-color:var(--modra)}
+.radek-akce .dat{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--slamova-svetla);border-radius:12px;height:64px;line-height:1}
+.radek-akce .dat b{font-size:24px}.radek-akce .dat small{font-size:13px;color:var(--seda);margin-top:4px}
+.radek-akce.aktivni .dat{background:var(--modra);color:#fff}.radek-akce.aktivni .dat small{color:#dfe6f6}
+.radek-akce .info b{display:block;font-size:18px}.radek-akce .info small{color:var(--seda);font-size:14px;line-height:1.45;display:block}
+.tag{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--slamova-svetla);white-space:nowrap}
+.tag.modry{background:var(--modra);color:#fff}
+.radek-akce[hidden],.radky[hidden],.mesic[hidden]{display:none}
+@media(max-width:700px){.radek-akce{grid-template-columns:56px 1fr;gap:14px;padding:12px}.radek-akce .tag{grid-column:2;justify-self:start}.radek-akce .info small{display:none}.radek-akce .dat{height:56px}.hero-seznam{left:20px;right:20px;bottom:16px}}
