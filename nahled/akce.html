@@ -12,7 +12,13 @@
 <body>
 <div class="lista"><div class="wrap">
  <span class="dnes" id="dnes">Otevírací doba</span>
- <nav aria-label="Praktické informace"><a href="navsteva.html#oteviraci-doba">Otevírací doba</a><a href="navsteva.html#cenik">Ceník</a><a href="navsteva.html#restaurace">Restaurace</a><a href="navsteva.html#bezbarierovost">Bezbariérovost</a><a href="navsteva.html#kontakt">Kontakt</a><span class="jazyky"><b>CZ</b> EN DE PL</span></nav>
+ <nav class="ikony-lista" aria-label="Praktické informace">
+  <a href="navsteva.html#restaurace" title="Restaurace" aria-label="Restaurace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg></a>
+  <a href="navsteva.html#bezbarierovost" title="Bezbariérovost" aria-label="Bezbariérovost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.6"/><path d="M11 7v6h6l2 5M11 10h5"/><path d="M8 11.5a5 5 0 1 0 7.5 6"/></svg></a>
+  <a href="navsteva.html#kontakt" title="Kontakt" aria-label="Kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  <div class="jazyk"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Jazyk: čeština" onclick="const o=this.getAttribute('aria-expanded')=='true';this.setAttribute('aria-expanded',!o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3"/></svg><b>CZ</b><svg class="sipka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+   <ul><li><a href="#" aria-current="true">Čeština</a></li><li><a href="#">English</a></li><li><a href="#">Deutsch</a></li><li><a href="#">Polski</a></li></ul></div>
+ </nav>
 </div></div>
 <header class="hlavicka">
  <div class="wrap">
@@ -26,11 +32,11 @@
     <li><a class="skoly-odkaz" href="skoly.html">Pro školy</a></li>
     <li><a href="zazitky.html#prohlidka-s-fanoskem">Pro děti</a></li>
     <li><a href="#">Galerie</a></li>
-    <li class="jen-mobil oddel"><a href="navsteva.html#oteviraci-doba">Otevírací doba</a></li>
-    <li class="jen-mobil"><a href="navsteva.html#cenik">Ceník</a></li>
-    <li class="jen-mobil"><a href="navsteva.html#restaurace">Restaurace</a></li>
+    <li><a href="navsteva.html#oteviraci-doba">Otevírací doba a ceník</a></li>
+    <li class="jen-mobil oddel"><a href="navsteva.html#restaurace">Restaurace</a></li>
     <li class="jen-mobil"><a href="navsteva.html#bezbarierovost">Bezbariérovost</a></li>
     <li class="jen-mobil"><a href="navsteva.html#kontakt">Kontakt</a></li>
+    <li class="jen-mobil"><a href="#">CZ · EN · DE · PL</a></li>
    </ul>
   </nav>
   <button class="menu-btn" aria-label="Otevřít menu" aria-controls="menu" onclick="document.getElementById('menu').classList.toggle('otevrene')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -100,6 +106,7 @@ el.innerHTML='<i class="tecka'+(t.startsWith('Dnes otevřeno')?' ano':'')+'"></i
 const tady=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')===tady)a.setAttribute('aria-current','page')});
 const kotvy=document.querySelectorAll('.kotvy a');if(kotvy.length){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kotvy.forEach(a=>a.classList.toggle('aktivni',a.hash==='#'+e.target.id));const ak=document.querySelector('.kotvy a.aktivni');if(ak){const b=ak.parentElement;b.scrollTo({left:ak.offsetLeft-b.clientWidth/2+ak.clientWidth/2,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
 kotvy.forEach(a=>{const c=document.querySelector(a.hash);if(c)spy.observe(c)})}
+document.addEventListener('click',e=>{const j=document.querySelector('.jazyk button');if(j&&!e.target.closest('.jazyk'))j.setAttribute('aria-expanded','false')});
 </script>
 </body>
 </html>
