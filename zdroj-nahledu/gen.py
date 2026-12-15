@@ -73,12 +73,13 @@ const pocitej=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)r
 document.querySelectorAll('[data-cislo]').forEach(el=>pocitej.observe(el));
 document.querySelectorAll('[data-odpocet]').forEach(el=>{const d=Math.max(0,Math.ceil((new Date(el.dataset.odpocet)-new Date())/864e5));el.textContent=d});
 
-(function(){const el=document.getElementById('dnes');if(!el)return;const d=new Date(),m=d.getMonth()+1,w=d.getDay();let t;
+(function(){const d=new Date(),m=d.getMonth()+1,w=d.getDay();let t,od=null,v=null;
 if(m>=11||m<=3)t='Dnes zavřeno · sezona začíná v dubnu';
-else if(m==4)t=(w==0||w==6)?'Dnes otevřeno 9–17':'Dnes zavřeno · v dubnu jen o víkendech';
+else if(m==4){if(w==0||w==6){od='9–17';v='16'}else t='Dnes zavřeno · v dubnu jen o víkendech'}
 else if(w==1)t='Dnes zavřeno · v pondělí zavřeno';
-else if(m==7||m==8||w==0||w==6)t='Dnes otevřeno 9–17';else t='Dnes otevřeno 9–16';
-el.innerHTML='<i class="tecka'+(t.startsWith('Dnes otevřeno')?' ano':'')+'"></i>'+t})();
+else if(m==7||m==8||w==0||w==6){od='9–17';v='16'}else{od='9–16';v='15'}
+if(od)t='Dnes otevřeno '+od+' h';
+document.querySelectorAll('#dnes,[data-dnes]').forEach(el=>{el.innerHTML='<i class="tecka'+(od?' ano':'')+'"></i>'+t+(od&&el.dataset.dnes!==undefined?' · poslední vstup '+v+' h':'')})})();
 const tady=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')===tady)a.setAttribute('aria-current','page')});
 const kotvy=document.querySelectorAll('.kotvy a');if(kotvy.length){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kotvy.forEach(a=>a.classList.toggle('aktivni',a.hash==='#'+e.target.id));const ak=document.querySelector('.kotvy a.aktivni');if(ak){const b=ak.parentElement;b.scrollTo({left:ak.offsetLeft-b.clientWidth/2+ak.clientWidth/2,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
 kotvy.forEach(a=>{const c=document.querySelector(a.hash);if(c)spy.observe(c)})}

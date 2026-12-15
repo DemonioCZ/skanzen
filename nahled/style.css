@@ -374,3 +374,14 @@ details.cely{margin-top:16px}details.cely summary{cursor:pointer;font-weight:700
 .lb-zavrit{top:20px;right:20px}.lb-sipka{top:calc(50% - 26px)}.lb-sipka.vlevo{left:20px}.lb-sipka.vpravo{right:20px}
 .lb-zavrit:hover,.lb-sipka:hover{background:rgba(255,255,255,.28)}
 .lb-pocet{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:15px}
+/* heslo a dnešní otevírací doba v hero */
+.heslo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px!important;font-size:clamp(15px,1.6vw,19px)!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slamova);max-width:none!important}
+.heslo i{width:7px;height:7px;border-radius:50%;background:var(--slamova);display:inline-block}
+.heslo small{flex-basis:100%;font-size:.85em;letter-spacing:.2em;color:#fff;font-weight:600}
+.hero .info{margin:22px 0 0}
+.hero .info a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:8px 16px;border-radius:999px;font-size:15px;color:#fff;text-decoration:none;font-weight:600}
+.hero .info a:hover{background:rgba(255,255,255,.26)}
+.hero>img{object-position:50% 60%}
+.hero .info{margin:0 0 22px}
+.hero-obal .hero:after{background:linear-gradient(90deg,rgba(18,26,48,.72) 0%,rgba(18,26,48,.45) 42%,rgba(18,26,48,0) 70%),linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(18,26,48,.55))}
+@media(max-width:700px){.hero-obal .hero:after{background:linear-gradient(180deg,rgba(18,26,48,.1) 10%,rgba(18,26,48,.78) 75%)}}

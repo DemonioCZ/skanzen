@@ -4,12 +4,13 @@ akce=[("28","bře","fasanky-fasanky-velka-noc-ide-akce","Fašanky, fašanky, Vel
 k=''.join(f'''<a class="karta odhal" href="akce.html"><div class="foto"><img src="img/{s}.jpg" alt="" loading="lazy"><div class="datum"><b>{d}</b><span>{m}</span></div></div><div class="telo"><h3>{t}</h3><p>{p}</p></div></a>''' for d,m,s,t,p in akce)
 body=f'''
 <div class="hero-obal"><section class="hero">
- <img src="img/podzim-na-dedine.jpg" alt="Tanečníci v krojích před chalupou ve skanzenu">
+ <img src="img/hero-vinohrad.jpg" alt="Pohled do vinohradnického areálu skanzenu">
  <div class="wrap">
-  <div class="info"><span>Otevírací doba podle sezony</span><span>Vstupné od 120 Kč</span></div>
+  <div class="info"><a href="navsteva.html#oteviraci-doba" data-dnes>Otevírací doba</a></div>
+  <p class="heslo" aria-label="Inspirace, zábava, poučení pro celou rodinu"><span>Inspirace</span><i></i><span>Zábava</span><i></i><span>Poučení</span><small>pro celou rodinu</small></p>
   <h1>Vesnice, jak bývala</h1>
   <p>Přes 60 lidových staveb na 16 hektarech. Muzeum vesnice jihovýchodní Moravy ve Strážnici.</p>
-  <div class="akce-tl"><a class="btn btn-bila" href="#akce">Program akcí</a><a class="btn btn-obrys" style="color:#fff" href="#">Otevírací doba a ceník</a></div>
+  <div class="akce-tl"><a class="btn btn-bila" href="akce.html">Program akcí</a><a class="btn btn-obrys" style="color:#fff" href="navsteva.html#oteviraci-doba">Otevírací doba a ceník</a></div>
  </div>
 </section></div>
 <div class="prekryv">
