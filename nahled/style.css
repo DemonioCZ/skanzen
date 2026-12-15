@@ -350,3 +350,27 @@ details.cely{margin-top:16px}details.cely summary{cursor:pointer;font-weight:700
 @media(prefers-reduced-motion:reduce){.tecka-zde{animation:none}}
 @media(max-width:600px){.jste-tady2{grid-template-columns:110px 1fr}}
 .text-objektu h2{font-size:24px;margin:26px 0 10px}
+/* zážitky: Chci vědět víc + galerie + lightbox */
+.vice{grid-column:1/-1;order:3;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+.vice.otevreno{opacity:1;transform:none}
+.vice-text{max-width:860px;background:var(--slamova-svetla);border-radius:var(--radius);padding:28px 32px}
+.vice-text p{margin:0 0 14px;break-inside:avoid-column}.vice-text h3{font-size:19px;margin:6px 0 8px;break-after:avoid}
+
+.gal-nadpis{margin:28px 0 12px;font-size:20px}.gal-nadpis small{font-weight:400;color:var(--seda);font-size:15px;margin-left:6px}
+.pas-obal{position:relative}
+.pas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px}
+.pas-foto{flex:0 0 calc((100% - 30px)/4);scroll-snap-align:start;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.pas-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.pas-foto:hover img{transform:scale(1.05)}
+@media(max-width:900px){.pas-foto{flex-basis:72%}}
+.pas-sipka{position:absolute;top:calc(50% - 26px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--modra);font-size:28px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.pas-sipka.vlevo{left:-14px}.pas-sipka.vpravo{right:-14px}
+@media(max-width:900px){.pas-sipka{display:none}}
+.lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+.lightbox::backdrop{background:rgba(15,20,35,.92)}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox img{max-width:min(92vw,1400px);max-height:86vh;object-fit:contain;border-radius:8px}
+.lb-zavrit,.lb-sipka{position:fixed;border:0;background:rgba(255,255,255,.14);color:#fff;width:52px;height:52px;border-radius:50%;font-size:32px;line-height:1;cursor:pointer}
+.lb-zavrit{top:20px;right:20px}.lb-sipka{top:calc(50% - 26px)}.lb-sipka.vlevo{left:20px}.lb-sipka.vpravo{right:20px}
+.lb-zavrit:hover,.lb-sipka:hover{background:rgba(255,255,255,.28)}
+.lb-pocet{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:15px}
