@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pouť ve skanzenu | Skanzen Strážnice</title>
+<meta name="description" content="Pouť ve skanzenu Strážnice – kolotoče, kouzelník, jarmark.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hlavicka">
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Skanzen Strážnice – úvod"><img src="img/logo.png" alt="Skanzen Strážnice"></a>
+  <nav aria-label="Hlavní menu">
+   <ul class="menu" id="menu">
+    <li><a href="index.html#akce">Akce</a></li>
+    <li><a class="skoly-odkaz" href="skoly.html">Pro školy</a></li>
+    <li><a href="index.html#zazitky">Zážitky</a></li>
+    <li><a href="index.html#areal">Areál</a></li>
+    <li><a href="#">Galerie</a></li>
+    <li><a href="#">Návštěva</a></li>
+   </ul>
+  </nav>
+  <button class="menu-btn" aria-label="Otevřít menu" aria-controls="menu" onclick="document.getElementById('menu').classList.toggle('otevrene')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+<main>
+
+<div class="detail-hero"><img src="img/pout-ve-skanzenu.jpg" alt="Historický kolotoč na pouti ve skanzenu"></div>
+<div class="wrap">
+ <div class="detail">
+  <div class="odhal">
+   <span class="stitek">Akce pro veřejnost</span>
+   <h1>Pouť ve skanzenu</h1>
+   <div class="fakta"><div class="fakt"><small>Kdy</small><b>sobota 15. 8. 2026</b></div><div class="fakt"><small>Čas</small><b>9:00–17:00</b></div></div>
+   <p>Návštěvníci se mohou těšit na nejrůznější aktivity, při kterých se zabaví děti i dospělí. <b>Ve 12:30 vás kouzelník vtáhne do světa neuvěřitelných triků</b>, překvapení a kouzel.</p>
+   <p>Pravou pouťovou atmosféru doplní historické kolotoče a atrakce i pro ty nejodvážnější. Potkáte také siláky v ringu, baletku na laně nebo věštkyni. Na stanovištích čekají na děti úkoly a drobná odměna.</p>
+   <p>Součástí poutě je jarmark s výborným jídlem i pitím a stánky s lákavým zbožím. Poslední vstup v 16:00.</p>
+  </div>
+  <aside class="bocni odhal">
+   <div class="box"><h3 style="font-size:19px;margin-bottom:12px">Vstupné</h3><p style="margin:0 0 14px;font-size:15px">Dospělí 200 Kč, děti, studenti a senioři 120 Kč, děti do 6 let 50 Kč.</p><a class="btn btn-modra" href="#">Ceník a otevírací doba</a></div>
+   <div class="box plakat"><img src="img/pout-ve-skanzenu.jpg" alt=""><div><b>Plakát akce</b><br><a href="#">Stáhnout PDF</a></div></div>
+   <a class="btn btn-obrys" href="#">Přidat do kalendáře</a>
+  </aside>
+ </div>
+ <section style="padding:24px 0 80px" class="odhal">
+  <span class="stitek">Fotogalerie</span>
+  <h2 style="margin:8px 0 20px">Jak to vypadalo v minulých letech</h2>
+  <div class="roky" role="group" aria-label="Ročník"><button type="button" aria-pressed="true" onclick="rok('2026',this)">2026</button><button type="button" aria-pressed="false" onclick="rok('2025',this)">2025</button><button type="button" aria-pressed="false" onclick="rok('2024',this)">2024</button><button type="button" aria-pressed="false" onclick="rok('2023',this)">2023</button></div>
+  <div class="galerie" data-rok="2026"><img src="img/galerie/pout-2026-1.jpg" alt="Pouť ve skanzenu 2026, foto 1" loading="lazy"><img src="img/galerie/pout-2026-2.jpg" alt="Pouť ve skanzenu 2026, foto 2" loading="lazy"><img src="img/galerie/pout-2026-3.jpg" alt="Pouť ve skanzenu 2026, foto 3" loading="lazy"><img src="img/galerie/pout-2026-4.jpg" alt="Pouť ve skanzenu 2026, foto 4" loading="lazy"><img src="img/galerie/pout-2026-5.jpg" alt="Pouť ve skanzenu 2026, foto 5" loading="lazy"><img src="img/galerie/pout-2026-6.jpg" alt="Pouť ve skanzenu 2026, foto 6" loading="lazy"></div><div class="galerie" data-rok="2025" hidden><img src="img/galerie/pout-2025-1.jpg" alt="Pouť ve skanzenu 2025, foto 1" loading="lazy"><img src="img/galerie/pout-2025-2.jpg" alt="Pouť ve skanzenu 2025, foto 2" loading="lazy"><img src="img/galerie/pout-2025-3.jpg" alt="Pouť ve skanzenu 2025, foto 3" loading="lazy"><img src="img/galerie/pout-2025-4.jpg" alt="Pouť ve skanzenu 2025, foto 4" loading="lazy"><img src="img/galerie/pout-2025-5.jpg" alt="Pouť ve skanzenu 2025, foto 5" loading="lazy"><img src="img/galerie/pout-2025-6.jpg" alt="Pouť ve skanzenu 2025, foto 6" loading="lazy"></div><div class="galerie" data-rok="2024" hidden><img src="img/galerie/pout-2024-1.jpg" alt="Pouť ve skanzenu 2024, foto 1" loading="lazy"><img src="img/galerie/pout-2024-2.jpg" alt="Pouť ve skanzenu 2024, foto 2" loading="lazy"><img src="img/galerie/pout-2024-3.jpg" alt="Pouť ve skanzenu 2024, foto 3" loading="lazy"><img src="img/galerie/pout-2024-4.jpg" alt="Pouť ve skanzenu 2024, foto 4" loading="lazy"><img src="img/galerie/pout-2024-5.jpg" alt="Pouť ve skanzenu 2024, foto 5" loading="lazy"><img src="img/galerie/pout-2024-6.jpg" alt="Pouť ve skanzenu 2024, foto 6" loading="lazy"></div><div class="galerie" data-rok="2023" hidden><img src="img/galerie/pout-2023-1.jpg" alt="Pouť ve skanzenu 2023, foto 1" loading="lazy"><img src="img/galerie/pout-2023-2.jpg" alt="Pouť ve skanzenu 2023, foto 2" loading="lazy"><img src="img/galerie/pout-2023-3.jpg" alt="Pouť ve skanzenu 2023, foto 3" loading="lazy"><img src="img/galerie/pout-2023-4.jpg" alt="Pouť ve skanzenu 2023, foto 4" loading="lazy"><img src="img/galerie/pout-2023-5.jpg" alt="Pouť ve skanzenu 2023, foto 5" loading="lazy"><img src="img/galerie/pout-2023-6.jpg" alt="Pouť ve skanzenu 2023, foto 6" loading="lazy"></div>
+ </section>
+</div>
+<script>function rok(r,b){document.querySelectorAll('.galerie').forEach(g=>g.hidden=g.dataset.rok!==r);document.querySelectorAll('.roky button').forEach(x=>x.setAttribute('aria-pressed',x===b))}</script>
+</main>
+<footer class="paticka">
+ <div class="wrap">
+  <div>
+   <img src="img/logo-white.png" alt="Skanzen Strážnice" style="height:46px;width:auto">
+   <p style="margin:14px 0 0">Muzeum vesnice jihovýchodní Moravy<br>Zámek 672, 696 62 Strážnice<br>tel. 608 837 644<br><a href="mailto:skanzen@nulk.cz" style="display:inline">skanzen@nulk.cz</a></p>
+   <div class="zrizovatel"><img src="img/nulk.png" alt="Národní ústav lidové kultury – zřizovatel"></div>
+  </div>
+  <div><h4>Návštěva</h4><a href="#">Otevírací doba a ceník</a><a href="#">Jak se k nám dostat</a><a href="#">Bezbariérovost</a><a href="#">Restaurace</a></div>
+  <div><h4>Program</h4><a href="index.html#akce">Akce</a><a href="skoly.html">Pro školy</a><a href="#">Novinky</a><a href="#">Fotogalerie</a></div>
+  <div><h4>Skanzen</h4><a href="#">O skanzenu</a><a href="#">Historie</a><a href="#">Výstavy a expozice</a><a href="#">Kontakt</a></div>
+  <div class="spodek"><span>© Národní ústav lidové kultury</span><span>CZ · EN · DE · PL</span></div>
+ </div>
+</footer>
+<div class="ukazka">Grafický návrh – ukázková data</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('videt');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.odhal').forEach(el=>io.observe(el));
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prubeh(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+function scroll(){document.querySelectorAll('.hero-obal').forEach(e=>e.style.setProperty('--p',prubeh(e).toFixed(3)));
+document.querySelectorAll('.rust').forEach(e=>e.style.setProperty('--r',Math.min(1,prubeh(e)*1.6).toFixed(3)))}
+if(!klid){addEventListener('scroll',()=>requestAnimationFrame(scroll),{passive:true});scroll()}
+const pocitej=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,cil=+el.dataset.cislo,t0=performance.now(),d=klid?0:1600;
+(function k(t){const x=Math.min(1,(t-t0)/(d||1));const v=Math.round(cil*(1-Math.pow(1-x,3)));el.textContent=el.dataset.rok!==undefined?v:v.toLocaleString('cs');if(x<1)requestAnimationFrame(k)})(t0);pocitej.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-cislo]').forEach(el=>pocitej.observe(el));
+document.querySelectorAll('[data-odpocet]').forEach(el=>{const d=Math.max(0,Math.ceil((new Date(el.dataset.odpocet)-new Date())/864e5));el.textContent=d});
+</script>
+</body>
+</html>

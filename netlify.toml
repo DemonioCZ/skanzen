@@ -1,0 +1,7 @@
+[build]
+  publish = "nahled"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
