@@ -30,9 +30,7 @@ HEAD='''<!doctype html>
     <li><a href="areal.html">Areál</a></li>
     <li><a href="akce.html">Akce</a></li>
     <li><a href="zazitky.html">Zážitky</a></li>
-    <li><a class="skoly-odkaz" href="skoly.html">Pro školy</a></li>
-    <li><a href="zazitky.html#prohlidka-s-fanoskem">Pro děti</a></li>
-    <li><a href="#">Galerie</a></li>
+    <li><a href="skoly.html">Pro školy</a></li>
     <li><a href="navsteva.html#oteviraci-doba">Otevírací doba a ceník</a></li>
     <li class="jen-mobil oddel"><a href="navsteva.html#restaurace">Restaurace</a></li>
     <li class="jen-mobil"><a href="navsteva.html#bezbarierovost">Bezbariérovost</a></li>
@@ -51,6 +49,7 @@ FOOT='''</main>
   <div>
    <img src="img/logo-white.png" alt="Skanzen Strážnice" style="height:64px;width:auto">
    <p style="margin:14px 0 0">Muzeum vesnice jihovýchodní Moravy<br>Zámek 672, 696 62 Strážnice<br>tel. 608 837 644<br><a href="mailto:skanzen@nulk.cz" style="display:inline">skanzen@nulk.cz</a></p>
+   <a class="btn btn-bila navigovat" href="https://www.google.com/maps/search/?api=1&amp;query=Muzeum+vesnice+jihov%C3%BDchodn%C3%AD+Moravy%2C+Bzeneck%C3%A1+1510%2C+Str%C3%A1%C5%BEnice" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Navigovat do skanzenu</a>
    <div class="zrizovatel"><img src="img/nulk.png" alt="Národní ústav lidové kultury – zřizovatel"></div>
   </div>
   <div><h4>Návštěva</h4><a href="navsteva.html#oteviraci-doba">Otevírací doba</a><a href="navsteva.html#cenik">Ceník</a><a href="navsteva.html#bezbarierovost">Bezbariérovost</a><a href="navsteva.html#restaurace">Restaurace</a><a href="navsteva.html#kontakt">Kontakt</a></div>
@@ -79,11 +78,22 @@ else if(m==4){if(w==0||w==6){od='9–17';v='16'}else t='Dnes zavřeno · v dubnu
 else if(w==1)t='Dnes zavřeno · v pondělí zavřeno';
 else if(m==7||m==8||w==0||w==6){od='9–17';v='16'}else{od='9–16';v='15'}
 if(od)t='Dnes otevřeno '+od+' h';
+document.querySelectorAll('[data-dnes-hodnota]').forEach(el=>{el.textContent=od?'Otevřeno '+od+' h':'Zavřeno';el.closest('a').classList.toggle('otevreno',!!od)});document.querySelectorAll('[data-dnes-pozn]').forEach(el=>el.textContent=od?'poslední vstup '+v+' h':t.split(' · ')[1]||'');
 document.querySelectorAll('#dnes,[data-dnes]').forEach(el=>{el.innerHTML='<i class="tecka'+(od?' ano':'')+'"></i>'+t+(od&&el.dataset.dnes!==undefined?' · poslední vstup '+v+' h':'')})})();
 const tady=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')===tady)a.setAttribute('aria-current','page')});
-const kotvy=document.querySelectorAll('.kotvy a');if(kotvy.length){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kotvy.forEach(a=>a.classList.toggle('aktivni',a.hash==='#'+e.target.id));const ak=document.querySelector('.kotvy a.aktivni');if(ak){const b=ak.parentElement;b.scrollTo({left:ak.offsetLeft-b.clientWidth/2+ak.clientWidth/2,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
+const kotvy=document.querySelectorAll('.kotvy-pol a'),kbar=document.querySelector('.kotvy'),mat=document.querySelector('.matice');
+if(kbar&&mat){new IntersectionObserver(es=>es.forEach(e=>kbar.classList.toggle('videt',!e.isIntersecting&&e.boundingClientRect.top<innerHeight)),{rootMargin:'-'+(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hl'))||96)+'px 0px 0px 0px'}).observe(mat);
+ const pr=kbar.querySelector('.kotvy-prep');pr.addEventListener('click',()=>{const o=pr.getAttribute('aria-expanded')==='true';pr.setAttribute('aria-expanded',!o);kbar.classList.toggle('rozbaleno',!o)});
+ kotvy.forEach(a=>a.addEventListener('click',()=>{pr.setAttribute('aria-expanded','false');kbar.classList.remove('rozbaleno')}))}
+if(kotvy.length){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kotvy.forEach(a=>a.classList.toggle('aktivni',a.hash==='#'+e.target.id));const ak=document.querySelector('.kotvy-pol a.aktivni');if(ak)kbar.querySelector('.kotvy-prep b').textContent=ak.textContent}}),{rootMargin:'-45% 0px -50% 0px'});
 kotvy.forEach(a=>{const c=document.querySelector(a.hash);if(c)spy.observe(c)})}
 document.addEventListener('click',e=>{const j=document.querySelector('.jazyk button');if(j&&!e.target.closest('.jazyk'))j.setAttribute('aria-expanded','false')});
+/* otevírací doba: časová osa */
+(function(){const ob=document.querySelectorAll('.osa-obd');if(!ob.length)return;const vyber=k=>{ob.forEach(b=>b.setAttribute('aria-selected',b.dataset.obd===k));document.querySelectorAll('.osa-panel').forEach(p=>p.hidden=p.dataset.obd!==k)};
+const m=new Date().getMonth()+1;let ted=[...ob].find(b=>b.dataset.mesice.split(',').includes(String(m)));ted.classList.add('ted');ted.querySelector('b').insertAdjacentHTML('beforeend','<small>teď</small>');vyber(ted.dataset.obd);const dd=new Date().getDay(),ri=dd===0?7:dd;document.querySelectorAll('.osa-panel .tabulka tr:nth-child('+(ri+1)+')').forEach(r=>{r.classList.add('dnes-radek');r.cells[0].insertAdjacentHTML('beforeend',' <small class="dnes-stitek">dnes</small>')});ob.forEach(b=>b.addEventListener('click',()=>vyber(b.dataset.obd)))})();
+/* Navigovat: mobil = navigační aplikace, PC = mapa s vlaječkou */
+(function(){const cil='Muzeum vesnice jihovýchodní Moravy, Bzenecká 1510, Strážnice',q=encodeURIComponent(cil),ua=navigator.userAgent;
+document.querySelectorAll('.navigovat').forEach(a=>{if(/iPhone|iPad|iPod/.test(ua))a.href='https://maps.apple.com/?daddr='+q;else if(/Android/.test(ua))a.href='geo:0,0?q='+q;else return;a.removeAttribute('target')})})();
 </script>
 </body>
 </html>

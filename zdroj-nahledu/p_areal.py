@@ -64,55 +64,50 @@ for ok,kody in POR.items():
         OB[s]['poz'].append((ok,x/W*100,y/H*100))
 def objurl(s):return f'areal/{s}/'
 # --- stránka areal.html ---
+from sablona import hlava
+from ikony import ik,I
+KR={'A':'Vstup','B':'Kopanice','C':'Zálesí','D':'Vodní stavby','E':'Vinohrady','F':'Louky','G':'Dolňácko','H':'Horňácko'}
+IKO={'A':'vstup','B':'kopce','C':'strom','D':'voda','E':'vinohrad','F':'louka','G':'dum','H':'hory'}
 ovaly={'A':(95,520,62,78),'B':(370,575,92,195),'C':(555,535,100,160),'D':(715,680,150,78),'E':(1140,560,270,185),'F':(1585,525,130,225),'H':(1195,255,215,105)}
 svg=''.join(f'<a href="#oblast-{k.lower()}" class="ovl" data-ok="{k}" aria-label="{OKR[k]["nazev"]}"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/></a>' for k,(cx,cy,rx,ry) in ovaly.items())
-karty=''.join(f'<a class="okr-karta" href="#oblast-{k.lower()}" data-ok="{k}"><b>{k}</b><span>{v["kratce"]}<small>{(str(sum(1 for o in OB.values() if o["okrsek"]==k))+" objektů") if k!="A" else "pokladny a zázemí"}</small></span></a>' for k,v in OKR.items())
-data={}
+def pocet(k):return sum(1 for o in OB.values() if o['okrsek']==k)
+pol=[(f'oblast-{k.lower()}',IKO[k],f'{k} · {v["kratce"]}',('pokladny a zázemí' if k=='A' else f'{pocet(k)} objektů'),f'{k} {KR[k]}') for k,v in OKR.items()]
+sekce=''
 for k,v in OKR.items():
     obj=[o for o in OB.values() if o['okrsek']==k]
     seznam=''.join(f'<li><a href="{objurl(o["slug"])}" data-slug="{o["slug"]}"><b>{html.escape(o["kod"])}</b><span>{html.escape(o["nazev"])}</span></a></li>' for o in obj)
-    body=''
     if k in BODY:
         W,H=VEL[k]
-        body=f'<div class="mapa-oblasti" style="aspect-ratio:{W}/{H}"><img src="img/mapa/areal-{k.lower()}.png" alt="Mapa: {v["nazev"]}">'+''.join(f'<a class="bod-obj" href="{objurl(b["slug"])}" data-slug="{b["slug"]}" style="left:{b["x"]}%;top:{b["y"]}%;width:{b["r"]*2}%" aria-label="{b["kod"]}: {html.escape(OB[b["slug"]]["nazev"])}"></a>' for b in BODY[k])+'</div>'
+        mapa=f'<div class="mapa-oblasti" style="aspect-ratio:{W}/{H}"><img src="img/mapa/areal-{k.lower()}.png" alt="Mapa: {v["nazev"]}" loading="lazy">'+''.join(f'<a class="bod-obj" href="{objurl(b["slug"])}" data-slug="{b["slug"]}" style="left:{b["x"]}%;top:{b["y"]}%;width:{b["r"]*2}%" aria-label="{b["kod"]}: {html.escape(OB[b["slug"]]["nazev"])}"></a>' for b in BODY[k])+'</div>'
     else:
-        body='<div class="mapa-oblasti prazdna"><p>Podrobná mapa této oblasti zatím není k dispozici.</p></div>'
-    data[k]=dict(nazev=v['nazev'],text=v['text'],seznam=seznam,mapa=body,pocet=len(obj),url='/areal/'+v['slug']+'/')
+        mapa='<div class="mapa-oblasti prazdna"><p>Podrobná mapa této oblasti zatím není k dispozici.</p></div>'
+    gal='<div class="gal-misto"><h3>Fotogalerie <small>fotky doplníme</small></h3><div class="pas">'+''.join('<div class="pas-misto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div>' for _ in range(6))+'</div></div>'
+    sekce+=f'''<section class="oddil oblast-sekce" id="oblast-{k.lower()}"><div class="wrap"><div class="oblast-mrizka">
+ <div class="oblast-text odhal"><div class="nadpis-ikona">{ik(I[IKO[k]],'ikona')}<h2>{v["nazev"]}</h2></div><span class="stitek">Oblast {k}{(' · '+str(len(obj))+' objektů') if obj else ''}</span>{v["text"]}
+  {('<h3 style="margin:24px 0 10px">Objekty v oblasti</h3><ul class="obj-seznam">'+seznam+'</ul>') if obj else ''}</div>
+ <div class="oblast-mapa">{mapa}</div>
+ </div>{gal}
+</div></section>'''
 tips={s:dict(kod=o['kod'],nazev=o['nazev'],perex=o['perex']) for s,o in OB.items()}
-J=json.dumps(dict(ok=data,tip=tips),ensure_ascii=False).replace('</','<\\/')
+J=json.dumps(tips,ensure_ascii=False).replace('</','<\\/')
 body=f'''
-<section class="stranka-hlava"><div class="wrap"><span class="stitek">Areál</span><h1>Mapa skanzenu</h1><p>Přes 60 lidových staveb v osmi oblastech. Vyberte oblast na mapě nebo v seznamu.</p>
- <div class="akce-tl" style="position:relative;z-index:1;margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-obrys" href="https://straznice.panopro.cz/">Virtuální prohlídka</a></div></div></section>
-<section class="sekce" style="padding-top:40px"><div class="wrap">
+{hlava('Areál','Mapa skanzenu','Přes 60 lidových staveb v osmi oblastech. Vyberte oblast na mapě nebo v rozcestníku a najeďte myší na objekt.',pol,'<div style="position:relative;z-index:1;margin-top:20px"><a class="btn btn-obrys" href="https://straznice.panopro.cz/">Virtuální prohlídka</a></div>')}
+<section class="sekce mapa-sekce" style="padding:40px 0 8px"><div class="wrap">
  <div class="mapa-cela"><img src="img/mapa/skanzen-straznice-mapa.png" alt="Ilustrovaná mapa Muzea vesnice jihovýchodní Moravy"><svg viewBox="0 0 1772 827" aria-label="Oblasti areálu">{svg}</svg><div class="mapa-tip" id="mapa-tip" hidden></div></div>
- <nav class="okr-karty" aria-label="Oblasti areálu">{karty}</nav>
- <div class="oblast" id="oblast" hidden>
-  <div class="oblast-text"><span class="stitek" id="o-pismeno"></span><h2 id="o-nazev"></h2><div id="o-text"></div><h3 style="margin:24px 0 10px">Objekty v oblasti</h3><ul class="obj-seznam" id="o-seznam"></ul></div>
-  <div class="oblast-mapa" id="o-mapa"></div>
- </div>
 </div></section>
+{sekce}
 <div class="obj-tip" id="obj-tip" hidden></div>
 <script>
-const AR={J};
-const oblast=document.getElementById('oblast'),tip=document.getElementById('obj-tip'),mtip=document.getElementById('mapa-tip');
-function ukazOk(k,posun){{const d=AR.ok[k];if(!d){{oblast.hidden=true;return}}oblast.hidden=false;
- document.getElementById('o-pismeno').textContent='Oblast '+k+' · '+d.pocet+' objektů';document.getElementById('o-nazev').textContent=d.nazev;
- document.getElementById('o-text').innerHTML=d.text;document.getElementById('o-seznam').innerHTML=d.seznam||'<li>V této oblasti nejsou samostatně popsané objekty.</li>';document.getElementById('o-mapa').innerHTML=d.mapa;
- document.querySelectorAll('[data-ok]').forEach(e=>e.classList.toggle('aktivni',e.dataset.ok===k));
- vazby();if(posun)oblast.scrollIntoView({{behavior:'smooth',block:'start'}})}}
-function vazby(){{document.querySelectorAll('#oblast [data-slug]').forEach(el=>{{
- el.addEventListener('mouseenter',()=>{{zvyrazni(el.dataset.slug,true);if(el.classList.contains('bod-obj'))ukazTip(el)}});
- el.addEventListener('mouseleave',()=>{{zvyrazni(el.dataset.slug,false);tip.hidden=true}});
- el.addEventListener('focus',()=>{{zvyrazni(el.dataset.slug,true);if(el.classList.contains('bod-obj'))ukazTip(el)}});el.addEventListener('blur',()=>{{zvyrazni(el.dataset.slug,false);tip.hidden=true}})}})}}
-function zvyrazni(s,on){{document.querySelectorAll('#oblast [data-slug="'+s+'"]').forEach(e=>e.classList.toggle('nad',on))}}
-function ukazTip(el){{const t=AR.tip[el.dataset.slug];if(!t||!matchMedia('(hover:hover)').matches)return;
+const TIP={J},OKN={json.dumps({k:dict(n=v['nazev'],p=pocet(k)) for k,v in OKR.items()},ensure_ascii=False)};
+const tip=document.getElementById('obj-tip'),mtip=document.getElementById('mapa-tip');
+function zvyrazni(s,on){{document.querySelectorAll('[data-slug="'+s+'"]').forEach(e=>e.classList.toggle('nad',on))}}
+function ukazTip(el){{const t=TIP[el.dataset.slug];if(!t||!matchMedia('(hover:hover)').matches)return;
  tip.innerHTML='<b>'+t.kod+' · '+t.nazev+'</b><p>'+(t.perex||'Text připravujeme.')+'</p><small>Klikněte pro celý text</small>';tip.hidden=false;
  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=r.right+12,y=r.top+r.height/2-h/2;if(x+w>innerWidth-12)x=r.left-w-12;
  tip.style.left=Math.max(12,x)+'px';tip.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+'px'}}
-document.querySelectorAll('.ovl,.okr-karta').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();history.pushState(null,'','#oblast-'+a.dataset.ok.toLowerCase());ukazOk(a.dataset.ok,true)}}));
-document.querySelectorAll('.ovl').forEach(a=>{{a.addEventListener('mouseenter',()=>{{const d=AR.ok[a.dataset.ok];mtip.innerHTML='<b>'+a.dataset.ok+'</b> '+d.nazev+' <small>· '+d.pocet+' objektů</small>';mtip.hidden=false;const b=a.getBBox(),s=a.ownerSVGElement.getBoundingClientRect().width/1772;mtip.style.left=(b.x+b.width/2)*s+'px';mtip.style.top=b.y*s+'px'}});a.addEventListener('mouseleave',()=>mtip.hidden=true)}});
-addEventListener('popstate',()=>ukazOk((location.hash.match(/oblast-(\\w)/)||[])[1]?.toUpperCase(),false));
-const h=(location.hash.match(/oblast-(\\w)/)||[])[1];if(h)ukazOk(h.toUpperCase(),false);
+document.querySelectorAll('[data-slug]').forEach(el=>{{const on=()=>{{zvyrazni(el.dataset.slug,true);if(el.classList.contains('bod-obj'))ukazTip(el)}},off=()=>{{zvyrazni(el.dataset.slug,false);tip.hidden=true}};
+ el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)}});
+document.querySelectorAll('.ovl').forEach(a=>{{a.addEventListener('mouseenter',()=>{{const d=OKN[a.dataset.ok];mtip.innerHTML='<b>'+a.dataset.ok+'</b> '+d.n+' <small>· '+d.p+' objektů</small>';mtip.hidden=false;const b=a.getBBox(),s=a.ownerSVGElement.getBoundingClientRect().width/1772;mtip.style.left=(b.x+b.width/2)*s+'px';mtip.style.top=b.y*s+'px'}});a.addEventListener('mouseleave',()=>mtip.hidden=true)}});
 </script>
 '''
 page('areal.html','Areál a mapa','Interaktivní mapa skanzenu Strážnice – oblasti areálu a popisy lidových staveb.',body)

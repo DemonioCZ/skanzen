@@ -1,5 +1,6 @@
 import re,os,html
 from ikony import ik,I
+from sablona import hlava
 t=open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'obsah','historie.md'),encoding='utf8').read()
 kap=[]
 roky={'Muzea v přírodě v českých zemích':'1895–1972','Příprava projektu výstavby areálu':'1968–1973','Výstavba areálu':'1973–1981','Prezentace MVJVM veřejnosti':'od 1981'}
@@ -13,22 +14,20 @@ S=[('o-skanzenu','info','O skanzenu','muzeum v přírodě od roku 1981'),('histo
 mat=''.join(f'<a href="#{k}">{ik(I[i])}<span>{t}<br><small>{p}</small></span></a>' for k,i,t,p in S)
 kot=''.join(f'<a href="#{k}">{t}</a>' for k,i,t,p in S)
 body=f'''
-<section class="stranka-hlava"><div class="wrap"><span class="stitek">Skanzen</span><h1>Muzeum vesnice jihovýchodní Moravy</h1><p>Přes 60 lidových staveb ze Slovácka na 16 hektarech. Muzeum spravuje Národní ústav lidové kultury.</p>
-<nav class="matice tri" aria-label="Rozcestník">{mat}</nav></div></section>
-<nav class="kotvy" aria-label="Sekce stránky"><div class="wrap">{kot}</div></nav>
+{hlava('Skanzen','Muzeum vesnice jihovýchodní Moravy','Přes 60 lidových staveb ze Slovácka na 16 hektarech. Muzeum spravuje Národní ústav lidové kultury.',[(k,i,t,p,t) for k,i,t,p in S])}
 <section class="oddil" id="o-skanzenu"><div class="wrap">
  <div class="foto"><img src="img/z/architektura.jpg" alt="" loading="lazy"></div>
- <div class="odhal">{ik(I['info'],'ikona')}<h2>O skanzenu</h2>
+ <div class="odhal"><div class=\"nadpis-ikona\">{ik(I['info'],'ikona')}<h2>O skanzenu</h2></div>
  <p>Na počátku 20. století se objevují první snahy o vybudování národopisného muzea v přírodě na jihovýchodní Moravě. Teprve v roce 1973 se začíná s výstavbou muzea ve Strážnici. Skanzen je rozčleněn do areálů představujících jednotlivé regiony Slovácka a od roku 1981 je zpřístupněn veřejnosti.</p>
  <p>Expozice ve vybraných objektech seznamují se způsobem života a bydlení lidu v horských oblastech Slovácka i v úrodném Pomoraví. Ukázka vinohradnických staveb s vinohradem je jedinou expozicí svého druhu u nás. Vstupní budova pochází z roku 1612; původně zde byl panský pivovar.</p>
  <div class="odkazy"><a class="btn btn-obrys" href="https://www.youtube.com/watch?v=MOU4cXIGI7c">Videopozvánky do skanzenu</a></div></div>
 </div></section>
-<section class="oddil text" id="historie"><div class="wrap"><div class="odhal">{ik(I['historie'],'ikona')}<h2>Historie</h2>
+<section class="oddil text" id="historie"><div class="wrap"><div class="odhal"><div class=\"nadpis-ikona\">{ik(I['historie'],'ikona')}<h2>Historie</h2></div>
  <p>Výstavba muzea ve Strážnici systematicky navazuje na celou řadu starších aktivit regionálního významu. Příběh ve čtyřech kapitolách:</p>
  <ol class="kapitoly">{"".join(kap)}</ol></div></div></section>
 <section class="oddil" id="vystavy"><div class="wrap">
  <div class="foto"><img src="img/z/vystava1.jpg" alt="" loading="lazy"></div>
- <div class="odhal">{ik(I['vystava'],'ikona')}<h2>Výstavy a expozice</h2>
+ <div class="odhal"><div class=\"nadpis-ikona\">{ik(I['vystava'],'ikona')}<h2>Výstavy a expozice</h2></div>
  <p><b>Hliněné stavitelství na Moravě.</b> Hliněné stavitelství patří k nejohroženější skupině historického stavebního fondu na venkově a je významným svědectvím o životě minulých generací. Ojedinělá výstava představuje jednotlivé způsoby stavby, technologie a pracovní postupy.</p>
  <div class="dvoj" style="gap:12px;margin-top:16px"><img src="img/z/vystava2.jpg" alt="" style="border-radius:12px;aspect-ratio:4/3;object-fit:cover"><img src="img/z/vystava3.jpg" alt="" style="border-radius:12px;aspect-ratio:4/3;object-fit:cover"></div></div>
 </div></section>

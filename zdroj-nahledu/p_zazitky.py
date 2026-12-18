@@ -1,4 +1,5 @@
 from ikony import ik,I
+from sablona import hlava
 import re,os,html
 zb=os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'obsah','zazitky')
 def md(t):
@@ -53,31 +54,26 @@ def oddil(k,i,t,p,txt,c):
         zb=(['<p>'+' '.join(vety)+'</p>'] if vety else [])+hl[1:]
         hl=['<p>'+' '.join(k1)+'</p>'];bloky=zb+bloky
     zbytek=''.join(bloky)
-    fot=fot[1:]  # první fotka je ta vedle textu
-    gal=''
-    if fot:
-        gal='<div class="pas-obal"><div class="pas" tabindex="0" aria-label="Fotogalerie">'+''.join(f'<button type="button" class="pas-foto" data-src="img/z/g/{f}.jpg" aria-label="Zvětšit fotku {n+1}"><img src="img/z/g/{f}-m.jpg" alt="" loading="lazy"></button>' for n,f in enumerate(fot))+'</div>'
-        if len(fot)>4: gal+='<button type="button" class="pas-sipka vlevo" aria-label="Předchozí fotky">‹</button><button type="button" class="pas-sipka vpravo" aria-label="Další fotky">›</button>'
-        gal+='</div>'
     tl=''
     if zbytek:
         tl=f'<button type="button" class="btn btn-modra vice-btn" aria-expanded="false" aria-controls="vice-{k}">Chci vědět víc <span aria-hidden="true">↓</span></button>'
-    elif fot:
-        tl=f'<button type="button" class="btn btn-modra jen-galerie" data-fotky="{",".join("img/z/g/"+f+".jpg" for f in fot)}">Fotogalerie <small style="font-weight:400">({len(fot)})</small></button>'
-    tl+=''.join(f'<a class="btn btn-obrys" href="{v}">Videopozvánka</a>' for v in vid)
-    vice=''
-    if zbytek:
-        vice=f'<div class="vice" id="vice-{k}" hidden><div class="vice-text">{zbytek}</div>'+(('<h3 class="gal-nadpis">Fotogalerie <small>'+str(len(fot))+' fotek</small></h3>'+gal) if fot else '')+'</div>'
+    vice=f'<div class="vice" id="vice-{k}" hidden><div class="vice-text">{zbytek}</div></div>' if zbytek else ''
+    if vid:
+        m=re.search(r'v=([\w-]+)',vid[0]);vidid=m.group(1) if m else ''
+        foto=f'<div class="foto video"><iframe src="https://www.youtube-nocookie.com/embed/{vidid}" title="Videopozvánka: {t}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    elif len(fot)>1:
+        sl=''.join(f'<button type="button" class="slide" data-src="img/z/g/{f}.jpg" aria-label="Zvětšit fotku {n+1} z {len(fot)}"{"" if n==0 else " hidden"}><img src="img/z/g/{f}.jpg" alt="" loading="lazy"></button>' for n,f in enumerate(fot))
+        foto=f'<div class="foto karusel {c}">{sl}<button type="button" class="k-sipka vlevo" aria-label="Předchozí fotka">‹</button><button type="button" class="k-sipka vpravo" aria-label="Další fotka">›</button><span class="k-pocet">1 / {len(fot)}</span></div>'
+    else:
+        foto=f'<div class="foto {c}"><button type="button" class="slide" data-src="img/z/{i}.jpg" aria-label="Zvětšit fotku"><img src="img/z/{i}.jpg" alt="" loading="lazy"></button></div>'
     return f'''<section class="oddil" id="{k}"><div class="wrap">
- <div class="foto {c}"><img src="img/z/{i}.jpg" alt="" loading="lazy"></div>
- <div class="odhal">{ik(I[i],'ikona')}<h2>{t}</h2>{''.join(hl)}{('<div class="odkazy">'+tl+'</div>') if tl else ''}</div>
+ {foto}
+ <div class="odhal"><div class="nadpis-ikona">{ik(I[i],'ikona')}<h2>{t}</h2></div>{''.join(hl)}{('<div class="odkazy">'+tl+'</div>') if tl else ''}</div>
  {vice}
 </div></section>'''
 odd=''.join(oddil(*z) for z in Z)
 body=f'''
-<section class="stranka-hlava"><div class="wrap"><span class="stitek">Zážitky</span><h1>Co u nás zažijete</h1><p>Prohlídky pro rodiny i skupiny, řemesla, zvířata, vinohrady a hliněné stavby. Vyberte si, co vás zajímá.</p>
-<nav class="matice" aria-label="Rozcestník zážitků">{mat}</nav></div></section>
-<nav class="kotvy" aria-label="Sekce stránky"><div class="wrap">{kot}</div></nav>
+{hlava('Zážitky','Co u nás zažijete','Prohlídky pro rodiny i skupiny, řemesla, zvířata, vinohrady a hliněné stavby. Vyberte si, co vás zajímá.',[(z[0],z[1],z[2],z[3],n) for z,n in zip(Z,kr)])}
 {odd}
 '''
 body+='''<dialog class="lightbox" id="lightbox" aria-label="Fotografie"><button type="button" class="lb-zavrit" aria-label="Zavřít">×</button><button type="button" class="lb-sipka vlevo" aria-label="Předchozí">‹</button><img alt=""><button type="button" class="lb-sipka vpravo" aria-label="Další">›</button><span class="lb-pocet"></span></dialog>
@@ -87,8 +83,10 @@ document.querySelectorAll('.vice-btn').forEach(b=>b.addEventListener('click',()=
 document.querySelectorAll('.pas-obal').forEach(o=>{const p=o.querySelector('.pas');o.querySelectorAll('.pas-sipka').forEach(s=>s.addEventListener('click',()=>p.scrollBy({left:(s.classList.contains('vlevo')?-1:1)*p.clientWidth*.8,behavior:'smooth'})))});
 const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');let sada=[],ix=0;
 function lbUkaz(){lbi.src=sada[ix];lb.querySelector('.lb-pocet').textContent=(ix+1)+' / '+sada.length}
-document.querySelectorAll('.jen-galerie').forEach(b=>b.addEventListener('click',()=>{sada=b.dataset.fotky.split(',');ix=0;lbUkaz();lb.showModal()}));
-document.querySelectorAll('.pas-foto').forEach(f=>f.addEventListener('click',()=>{sada=[...f.parentElement.querySelectorAll('.pas-foto')].map(x=>x.dataset.src);ix=sada.indexOf(f.dataset.src);lbUkaz();lb.showModal()}));
+document.querySelectorAll('.karusel').forEach(k=>{const sl=[...k.querySelectorAll('.slide')];let i=0;const ukaz=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,j)=>s.hidden=j!==i);k.querySelector('.k-pocet').textContent=(i+1)+' / '+sl.length};
+ k.querySelector('.k-sipka.vlevo').onclick=()=>ukaz(i-1);k.querySelector('.k-sipka.vpravo').onclick=()=>ukaz(i+1);
+ let x0=null;k.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});k.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)ukaz(i+(d>0?-1:1));x0=null})});
+document.querySelectorAll('.slide').forEach(f=>f.addEventListener('click',()=>{const vse=[...f.parentElement.querySelectorAll('.slide')];sada=vse.map(x=>x.dataset.src);ix=vse.indexOf(f);lbUkaz();lb.showModal()}));
 lb.querySelector('.lb-zavrit').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.querySelector('.lb-sipka.vlevo').onclick=()=>{ix=(ix-1+sada.length)%sada.length;lbUkaz()};lb.querySelector('.lb-sipka.vpravo').onclick=()=>{ix=(ix+1)%sada.length;lbUkaz()};
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lb.querySelector('.lb-sipka.vlevo').click();if(e.key==='ArrowRight')lb.querySelector('.lb-sipka.vpravo').click()});

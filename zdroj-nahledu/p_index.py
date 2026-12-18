@@ -1,3 +1,4 @@
+from ikony import ik,I
 akce=[("28","bře","fasanky-fasanky-velka-noc-ide-akce","Fašanky, fašanky, Velká noc ide","Velikonoční zvyky a obchůzky masek."),
 ("1","kvě","staveni-maje-zahajeni-navstevni-sezony","Stavění máje","Zahájení návštěvní sezony s hudbou a tancem."),
 ("24","kvě","skanzenem-z-pohadky-do-pohadky","Skanzenem z pohádky do pohádky","Pohádková stezka pro rodiny s dětmi.")]
@@ -6,11 +7,14 @@ body=f'''
 <div class="hero-obal"><section class="hero">
  <img src="img/hero-vinohrad.jpg" alt="Pohled do vinohradnického areálu skanzenu">
  <div class="wrap">
-  <div class="info"><a href="navsteva.html#oteviraci-doba" data-dnes>Otevírací doba</a></div>
   <p class="heslo" aria-label="Inspirace, zábava, poučení pro celou rodinu"><span>Inspirace</span><i></i><span>Zábava</span><i></i><span>Poučení</span><small>pro celou rodinu</small></p>
-  <h1>Vesnice, jak bývala</h1>
-  <p>Přes 60 lidových staveb na 16 hektarech. Muzeum vesnice jihovýchodní Moravy ve Strážnici.</p>
-  <div class="akce-tl"><a class="btn btn-bila" href="akce.html">Program akcí</a><a class="btn btn-obrys" style="color:#fff" href="navsteva.html#oteviraci-doba">Otevírací doba a ceník</a></div>
+  <h1>Vesnice, jak si ji pamatují naši prarodiče</h1>
+  <p class="podnadpis">Přes 60 lidových staveb na 16 hektarech. Muzeum vesnice jihovýchodní Moravy ve Strážnici.</p>
+  <nav class="hero-tlacitka" aria-label="Rychlé odkazy">
+   <a href="akce.html#fasanky-fasanky-velka-noc-ide-akce">{ik(I['kalendar'])}<span><small>Nejbližší akce · 28. 3.</small><b>Fašanky, fašanky, Velká noc ide</b></span>{ik(I['sipka'],'m-sipka')}</a>
+   <a href="navsteva.html#oteviraci-doba" class="dnes-btn">{ik(I['hodiny'])}<span><small>Dnes</small><b data-dnes-hodnota>Otevírací doba</b><small data-dnes-pozn></small></span>{ik(I['sipka'],'m-sipka')}</a>
+   <a href="navsteva.html#cenik">{ik(I['vstupenka'])}<span><small>Ceník</small><b>Vstupné a slevy</b></span>{ik(I['sipka'],'m-sipka')}</a>
+  </nav>
  </div>
 </section></div>
 <div class="prekryv">
